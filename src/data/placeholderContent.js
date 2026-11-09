@@ -178,6 +178,16 @@ export const EXPERIENCES = [
 
 export const PROJECTS = [
   {
+    title: "Horizon — Performance commerciale",
+    subtitle: "Data analyse · courtage en crédit — 2026",
+    description:
+      "Tableau de bord de performance d'un réseau de 11 agences de courtage en crédit immobilier, inspiré de mon stage chez Horizon Groupe (Cameroun, juin–août 2026) et construit sur des données entièrement simulées. Génération et contrôle des données en Python, modèle en étoile et KPI en SQL (cohortes, taux recalculables, intervalles de confiance), mesures DAX pour Power BI et note d'analyse avec recommandations testables.",
+    tags: ["Python", "SQL", "SQLite", "Power BI", "DAX"],
+    accent: "var(--color-coral)",
+    links: { demo: "#", code: "https://github.com/tagne200" },
+    featured: true,
+  },
+  {
     title: "MonPiol",
     subtitle: "Recherche et gestion de logements — 2025/2026",
     description:
