@@ -178,6 +178,19 @@ export const EXPERIENCES = [
 
 export const PROJECTS = [
   {
+    title: "Analyse préliminaire des contraintes territoriales",
+    subtitle: "IA générative · SIG · systèmes multi-agents — 2026",
+    description:
+      "Prototype multi-agents qui aide une équipe d'ingénierie territoriale à examiner une zone avant un projet d'aménagement : cinq agents (cadrage, analyse SIG, recherche documentaire, synthèse, vérification) produisent un rapport traçable où chaque constat renvoie à sa source. Calculs géographiques déterministes avec GeoPandas (contrôle et reprojection des CRS), LLM facultatif limité à la rédaction et contrôlé (chiffres, références, citations, injection de prompt), 69 tests et jeu d'évaluation sur données fictives.",
+    tags: ["Python", "GeoPandas", "Pydantic", "LLM / Claude", "Streamlit", "pytest"],
+    accent: "var(--color-pink)",
+    links: {
+      demo: "https://github.com/tagne200/territory-multi-agent/blob/main/examples/demo_valbrume/report.md",
+      code: "https://github.com/tagne200/territory-multi-agent",
+    },
+    featured: true,
+  },
+  {
     title: "Horizon — Performance commerciale",
     subtitle: "Data analyse · courtage en crédit — 2026",
     description:
