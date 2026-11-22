@@ -5,6 +5,7 @@ import Footer from "./components/layout/Footer.jsx";
 import ResumeModal from "./components/widgets/ResumeModal.jsx";
 import Home from "./pages/Home.jsx";
 import Certifications from "./pages/Certifications.jsx";
+import About from "./pages/About.jsx";
 import { applyPageMeta } from "./lib/pageMeta.js";
 import { usePathname } from "./lib/router.jsx";
 
@@ -23,6 +24,8 @@ export default function App() {
       <main>
         {pathname === "/certifications" ? (
           <Certifications />
+        ) : pathname === "/a-propos" ? (
+          <About onOpenResume={() => setResumeOpen(true)} />
         ) : (
           <Home onOpenResume={() => setResumeOpen(true)} />
         )}

@@ -23,17 +23,22 @@ function countOf(domainId) {
   return CERTIFICATIONS.filter((certification) => certification.domain === domainId).length;
 }
 
+const UNDATED = "sans-date";
+
+// Du plus récent au plus ancien ; les documents sans date ferment la frise, sous « Autres ».
 function groupByMonth(certifications) {
-  const sorted = [...certifications].sort((a, b) => b.issued.localeCompare(a.issued));
+  const sorted = [...certifications].sort((a, b) =>
+    (b.issued ?? "").localeCompare(a.issued ?? ""),
+  );
   const months = new Map();
   sorted.forEach((certification) => {
-    const key = certification.issued.slice(0, 7);
+    const key = certification.issued?.slice(0, 7) ?? UNDATED;
     if (!months.has(key)) months.set(key, []);
     months.get(key).push(certification);
   });
   return [...months].map(([key, items]) => ({
     key,
-    label: monthFormat.format(new Date(`${key}-01`)),
+    label: key === UNDATED ? "Autres" : monthFormat.format(new Date(`${key}-01`)),
     items,
   }));
 }
@@ -43,6 +48,7 @@ export default function Certifications() {
 
   const [filter, setFilter] = useState(ALL);
   const [selected, setSelected] = useState(null);
+  const [dialogMode, setDialogMode] = useState("details");
   const dialogRef = useRef(null);
 
   const visible = useMemo(
@@ -54,7 +60,12 @@ export default function Certifications() {
   );
   const months = useMemo(() => groupByMonth(visible), [visible]);
   const years = useMemo(
-    () => [...new Set(CERTIFICATIONS.map((item) => item.issued.slice(0, 4)))].sort(),
+    () =>
+      [
+        ...new Set(
+          CERTIFICATIONS.filter((item) => item.issued).map((item) => item.issued.slice(0, 4)),
+        ),
+      ].sort(),
     [],
   );
 
@@ -63,8 +74,11 @@ export default function Certifications() {
     runViewTransition(() => flushSync(() => setFilter(next)));
   }
 
-  function openDetails(certification) {
-    flushSync(() => setSelected(certification));
+  function openDialog(certification, mode) {
+    flushSync(() => {
+      setSelected(certification);
+      setDialogMode(mode);
+    });
     dialogRef.current.showModal();
   }
 
@@ -78,7 +92,7 @@ export default function Certifications() {
   ];
 
   const stats = [
-    { value: CERTIFICATIONS.length, label: "certificats obtenus" },
+    { value: CERTIFICATIONS.length, label: "certificats et attestations" },
     { value: CERTIFICATION_DOMAINS.length, label: "domaines couverts" },
     {
       value: years.length > 1 ? `${years[0]}–${years[years.length - 1]}` : years[0],
@@ -98,8 +112,8 @@ export default function Certifications() {
             <span className="section-kicker">Certifications</span>
             <h1>Mes certifications</h1>
             <p className="cert-hero-lead">
-              Mes certificats de réussite, du plus récent au plus ancien : intégration web et
-              outils du quotidien d'un développeur.
+              Mes certificats et attestations de formation, du plus récent au plus ancien : cloud
+              AWS, intégration web et outils du quotidien d'un développeur.
             </p>
             <ul className="cert-stats">
               {stats.map((stat) => (
@@ -170,7 +184,8 @@ export default function Certifications() {
                         </div>
                         <h4 className="cert-card-title">{certification.title}</h4>
                         <p className="cert-card-meta">
-                          {certification.issuer} · {formatDate(certification.issued)}
+                          {certification.issuer}
+                          {certification.issued && ` · ${formatDate(certification.issued)}`}
                         </p>
                         <div className="tag-row">
                           {certification.skills.map((skill) => (
@@ -179,15 +194,30 @@ export default function Certifications() {
                             </span>
                           ))}
                         </div>
-                        <button
-                          type="button"
-                          className="cert-open"
-                          aria-haspopup="dialog"
-                          aria-label={`Voir le détail : ${certification.title}`}
-                          onClick={() => openDetails(certification)}
-                        >
-                          Voir le détail <span aria-hidden="true">→</span>
-                        </button>
+                        <div className="cert-card-actions">
+                          <button
+                            type="button"
+                            className="cert-open"
+                            aria-haspopup="dialog"
+                            aria-label={`Voir le détail : ${certification.title}`}
+                            onClick={() => openDialog(certification, "details")}
+                          >
+                            Voir le détail <span aria-hidden="true">→</span>
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-ghost btn-sm cert-view"
+                            aria-haspopup="dialog"
+                            aria-label={`Aperçu du certificat : ${certification.title}`}
+                            onClick={() => openDialog(certification, "preview")}
+                          >
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                              <circle cx="12" cy="12" r="3" />
+                            </svg>
+                            Vue
+                          </button>
+                        </div>
                       </li>
                     );
                   })}
@@ -211,6 +241,7 @@ export default function Certifications() {
       <CertificationDialog
         dialogRef={dialogRef}
         certification={selected}
+        mode={dialogMode}
         domain={selected ? domainOf(selected) : null}
       />
     </div>

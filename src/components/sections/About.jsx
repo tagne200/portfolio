@@ -1,4 +1,5 @@
 import { PROFILE } from "../../data/placeholderContent.js";
+import { Link } from "../../lib/router.jsx";
 
 export default function About() {
   return (
@@ -71,6 +72,12 @@ export default function About() {
               ))}
             </div>
           </aside>
+        </div>
+
+        <div className="about-more reveal">
+          <Link href="/a-propos" className="btn btn-ghost">
+            En savoir plus sur moi <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </section>

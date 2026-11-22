@@ -8,6 +8,7 @@ import "./styles/global.css";
 import "./styles/animations.css";
 import "./styles/components.css";
 import "./styles/certifications.css";
+import "./styles/about.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
