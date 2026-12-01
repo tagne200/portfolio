@@ -1,4 +1,5 @@
 import { Link } from "../../lib/router.jsx";
+import { closeDialog, isBackdropClick } from "../../lib/dialog.js";
 import CertificationSeal from "./CertificationSeal.jsx";
 
 const dateFormat = new Intl.DateTimeFormat("fr-FR", {
@@ -15,21 +16,8 @@ export function formatDate(isoDate) {
 export default function CertificationDialog({ dialogRef, certification, domain, mode }) {
   const isPreview = mode === "preview";
 
-  async function close() {
-    const dialog = dialogRef.current;
-    if (!dialog?.open) return;
-
-    // Sans `overlay`, le navigateur ne sait pas animer la sortie du top layer : on la joue avant close().
-    if (!window.CSS?.supports?.("overlay", "auto")) {
-      dialog.setAttribute("data-closing", "");
-      const animations = dialog.getAnimations({ subtree: true });
-      await Promise.race([
-        Promise.allSettled(animations.map((animation) => animation.finished)),
-        new Promise((resolve) => setTimeout(resolve, 400)),
-      ]);
-      dialog.removeAttribute("data-closing");
-    }
-    dialog.close();
+  function close() {
+    closeDialog(dialogRef.current);
   }
 
   function handleCancel(event) {
@@ -37,17 +25,8 @@ export default function CertificationDialog({ dialogRef, certification, domain, 
     close();
   }
 
-  // `closedby` n'existe pas partout : on ferme aussi au clic sur le fond dans ces navigateurs.
   function handleBackdropClick(event) {
-    const dialog = dialogRef.current;
-    if ("closedBy" in HTMLDialogElement.prototype || event.target !== dialog) return;
-    const box = dialog.getBoundingClientRect();
-    const inside =
-      box.top <= event.clientY &&
-      event.clientY <= box.bottom &&
-      box.left <= event.clientX &&
-      event.clientX <= box.right;
-    if (!inside) close();
+    if (isBackdropClick(event, dialogRef.current)) close();
   }
 
   return (

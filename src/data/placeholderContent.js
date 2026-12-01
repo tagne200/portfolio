@@ -176,7 +176,58 @@ export const EXPERIENCES = [
   },
 ];
 
+// `links.demo` et `links.code` sont facultatifs : un lien absent (ou "#") n'est pas affiché.
+// `images` (facultatif) : la première sert de couverture, toutes s'ouvrent dans la galerie.
+// `frame` vaut "desktop" ou "mobile" et règle la présentation de la capture.
 export const PROJECTS = [
+  {
+    title: "MediFlux Cameroun",
+    subtitle: "Suivi des stocks de produits de santé — 2026",
+    description:
+      "Prototype de suivi des stocks pour des centres de santé et leurs responsables de district : lots, dates d'expiration, alertes de rupture, mouvements traçables et demandes de réapprovisionnement. Le stock est calculé à partir de mouvements immuables, les sorties au-delà du disponible sont refusées même en concurrence, la saisie fonctionne hors connexion (file locale, idempotence, détection des conflits), avec rôles JWT cloisonnés, journal d'audit, interface FR/EN responsive et cible AWS en Terraform. Données entièrement fictives.",
+    tags: ["Java 21", "Spring Boot", "React", "TypeScript", "PostgreSQL", "Docker", "Terraform"],
+    accent: "var(--color-teal)",
+    links: { code: "https://github.com/tagne200/pharmeco" },
+    featured: true,
+    images: [
+      {
+        src: "/projects/mediflux/tableau-de-bord.webp",
+        width: 1366,
+        height: 768,
+        frame: "desktop",
+        caption: "Tableau de bord du gestionnaire de stock : alertes et risques de rupture.",
+      },
+      {
+        src: "/projects/mediflux/vue-district.webp",
+        width: 1366,
+        height: 768,
+        frame: "desktop",
+        caption: "Vue district : comparaison des centres et alertes consolidées.",
+      },
+      {
+        src: "/projects/mediflux/mobile-mouvement.webp",
+        width: 520,
+        height: 1125,
+        frame: "mobile",
+        caption: "Saisie d'une sortie de stock sur téléphone.",
+      },
+      {
+        src: "/projects/mediflux/mobile-demande-en.webp",
+        width: 520,
+        height: 1125,
+        frame: "mobile",
+        caption: "Détail d'une demande de réapprovisionnement, interface en anglais.",
+      },
+      {
+        src: "/projects/mediflux/maquette-pharmeco.webp",
+        width: 1296,
+        height: 603,
+        frame: "desktop",
+        caption:
+          "Maquette de conception « PharmEco » : exploration visuelle en amont, différente de l'interface réalisée.",
+      },
+    ],
+  },
   {
     title: "Analyse préliminaire des contraintes territoriales",
     subtitle: "IA générative · SIG · systèmes multi-agents — 2026",

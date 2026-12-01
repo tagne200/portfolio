@@ -21,6 +21,8 @@ Renseignez `VITE_WEB3FORMS_KEY` dans `.env` pour activer le formulaire de contac
 | `npm run dev` | Serveur de développement |
 | `npm run build` | Build de production dans `dist/` |
 | `npm run preview` | Aperçu local du build |
+| `npm start` | Serveur de production (site + mesure d'audience « flow ») sur le build |
+| `npm test` | Tests du serveur |
 
 ## Documentation
 

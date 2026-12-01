@@ -1,0 +1,183 @@
+/* ---------- Couverture des cartes de projet ---------- */
+.project-cover {
+  position: relative;
+  display: block;
+  width: calc(100% + 2 * var(--space-md));
+  margin: calc(-1 * var(--space-md)) calc(-1 * var(--space-md)) var(--space-sm);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-inset);
+  cursor: zoom-in;
+}
+
+.project-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: scale 0.5s var(--ease-smooth);
+}
+
+.project-card:hover .project-cover img {
+  scale: 1.04;
+}
+
+.project-cover:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.project-cover-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 10, 13, 0.78);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.project-link-btn {
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.project-link-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Galerie ---------- */
+.gallery-dialog.is-preview {
+  width: min(1040px, 100% - 32px);
+}
+
+.gallery-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: var(--space-sm);
+}
+
+.gallery-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.gallery-figure {
+  margin: 0;
+}
+
+.gallery-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+.gallery-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 64dvh;
+  object-fit: contain;
+  animation: fadeIn 0.25s var(--ease-smooth);
+}
+
+.gallery-figure.is-mobile .gallery-stage img {
+  width: auto;
+  max-width: 100%;
+  padding-block: 12px;
+}
+
+.gallery-figure figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-card) 88%, transparent);
+  color: var(--text);
+  font-size: 1.6rem;
+  line-height: 1;
+  box-shadow: var(--shadow-md);
+  transition: border-color 0.2s, scale 0.2s var(--ease-pop);
+}
+
+.gallery-nav:hover {
+  border-color: var(--accent);
+  scale: 1.08;
+}
+
+.gallery-nav.is-prev {
+  left: 10px;
+}
+
+.gallery-nav.is-next {
+  right: 10px;
+}
+
+.gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  margin: var(--space-sm) 0 0;
+  padding: 2px;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.gallery-thumbs button {
+  display: block;
+  width: 84px;
+  height: 56px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  opacity: 0.6;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.gallery-thumbs button:hover,
+.gallery-thumbs button.is-active {
+  opacity: 1;
+}
+
+.gallery-thumbs button.is-active {
+  border-color: var(--accent);
+}
+
+.gallery-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (max-width: 760px) {
+  .gallery-nav {
+    width: 36px;
+    height: 36px;
+  }
+}

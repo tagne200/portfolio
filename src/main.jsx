@@ -9,6 +9,11 @@ import "./styles/animations.css";
 import "./styles/components.css";
 import "./styles/certifications.css";
 import "./styles/about.css";
+import "./styles/gallery.css";
+import "./styles/flow.css";
+import { startFlow } from "./lib/flow.js";
+
+startFlow();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

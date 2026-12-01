@@ -1,0 +1,386 @@
+/* ---------- Bouton « flow » du pied de page : presque invisible ---------- */
+.flow-trigger {
+  margin-left: 0.5em;
+  padding: 0 0.2em;
+  font: inherit;
+  font-size: 0.85em;
+  letter-spacing: 0.04em;
+  color: inherit;
+  opacity: 0.16;
+  transition: opacity 0.3s var(--ease-smooth);
+}
+
+.flow-trigger:hover,
+.flow-trigger:focus-visible {
+  opacity: 0.75;
+}
+
+/* ---------- Tableau de bord ---------- */
+.flow-dialog {
+  --flow-mark: #3f7bff;
+  --flow-track: color-mix(in srgb, var(--text) 8%, transparent);
+  width: min(1100px, 100% - 32px);
+  max-height: min(92dvh, 980px);
+}
+
+:root[data-theme="dark"] .flow-dialog {
+  --flow-mark: #4f86ff;
+}
+
+.flow-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: var(--space-md);
+}
+
+.flow-head h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+}
+
+.flow-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-periods {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+
+.flow-periods button {
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.flow-periods button.is-active {
+  background: var(--text);
+  color: var(--bg-card);
+}
+
+.flow-lock {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 380px;
+}
+
+.flow-error {
+  margin: 0;
+  color: var(--color-error);
+  font-size: 0.9rem;
+}
+
+.flow-empty {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.flow-body {
+  display: grid;
+  gap: var(--space-md);
+  transition: opacity 0.2s;
+}
+
+.flow-body.is-loading {
+  opacity: 0.55;
+}
+
+/* Indicateurs */
+.flow-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow-kpis li {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated, var(--bg-card));
+}
+
+.flow-kpi-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.flow-kpis strong {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.flow-kpi-hint {
+  font-size: 0.76rem;
+  color: var(--text-faint, var(--text-muted));
+}
+
+/* Panneaux */
+.flow-panel,
+.flow-chart {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.flow-panel-title {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 10px;
+}
+
+/* Histogramme quotidien */
+.flow-chart-plot {
+  position: relative;
+  height: 180px;
+  padding-top: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.flow-chart-max {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.flow-chart-bars {
+  border-top: 1px dashed var(--border);
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  align-items: end;
+  height: 100%;
+}
+
+.flow-chart-col {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  height: 100%;
+  padding-inline: 1px;
+}
+
+.flow-chart-bar {
+  width: 100%;
+  max-width: 22px;
+  min-height: 0;
+  border-radius: 4px 4px 0 0;
+  background: var(--flow-mark);
+  transition: opacity 0.15s;
+}
+
+.flow-chart-bars:has(.is-hovered) .flow-chart-bar {
+  opacity: 0.45;
+}
+
+.flow-chart-bars .is-hovered .flow-chart-bar {
+  opacity: 1;
+}
+
+.flow-chart-axis {
+  position: relative;
+  height: 22px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.flow-chart-axis span {
+  position: absolute;
+  top: 6px;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+.flow-chart-axis span:first-child {
+  translate: 0 0;
+}
+
+.flow-chart-axis span:last-child {
+  translate: -100% 0;
+}
+
+/* Dans la zone du graphique, décalée du côté où il reste de la place */
+.flow-tooltip {
+  position: absolute;
+  top: 22px;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  min-width: 150px;
+  padding: 8px 10px;
+  translate: -50% 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-md);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+.flow-tooltip.is-left {
+  translate: calc(-100% - 14px) 0;
+}
+
+.flow-tooltip.is-right {
+  translate: 14px 0;
+}
+
+.flow-tooltip strong::first-letter {
+  text-transform: uppercase;
+}
+
+.flow-table {
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+
+.flow-table summary {
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.flow-table table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+}
+
+.flow-table th,
+.flow-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.flow-table td:not(:first-child),
+.flow-table th:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Classements */
+.flow-rank {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow-rank li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  row-gap: 5px;
+  align-items: baseline;
+}
+
+.flow-rank-text {
+  display: grid;
+  min-width: 0;
+}
+
+.flow-rank-label {
+  overflow: hidden;
+  font-size: 0.88rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flow-rank-hint {
+  overflow: hidden;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flow-rank-value {
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.flow-rank-track {
+  grid-column: 1 / -1;
+  display: block;
+  height: 6px;
+  border-radius: 4px;
+  background: var(--flow-track);
+  overflow: hidden;
+}
+
+.flow-rank-track span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--flow-mark);
+}
+
+.flow-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.flow-foot p {
+  margin: 0;
+}
+
+.flow-optout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .flow-kpis li {
+    padding: 10px 12px;
+  }
+
+  .flow-kpis strong {
+    font-size: 1.25rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .flow-chart-bar,
+  .flow-rank-track span {
+    background: CanvasText;
+  }
+}

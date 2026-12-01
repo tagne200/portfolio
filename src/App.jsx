@@ -8,6 +8,7 @@ import Certifications from "./pages/Certifications.jsx";
 import About from "./pages/About.jsx";
 import { applyPageMeta } from "./lib/pageMeta.js";
 import { usePathname } from "./lib/router.jsx";
+import { trackPageview } from "./lib/flow.js";
 
 export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -15,6 +16,7 @@ export default function App() {
 
   useEffect(() => {
     applyPageMeta(pathname);
+    trackPageview(pathname);
   }, [pathname]);
 
   return (
